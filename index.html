@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شاركنا رأيك بصوتك 🎙️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0f0c29;
+      --bg2: #302b63;
+      --bg3: #24243e;
+      --accent: #ff4b7d;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.15);
+      --text: #ffffff;
+      --muted: #d1cde0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.7s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 75, 125, 0.18);
+      color: #ff85a7;
+      border: 1px solid rgba(255, 75, 125, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .section-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #ffd1df;
+      line-height: 1.5;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      color: var(--text);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .voice-area {
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    .voice-hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    .record-btn {
+      background: linear-gradient(135deg, #ff4b7d, #ff758c);
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(255, 75, 125, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .record-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .record-btn.recording {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+      70% { box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+
+    .timer {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ff9eb8;
+      display: none;
+    }
+
+    .audio-preview {
+      margin-top: 14px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .recorded-badge {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(134, 239, 172, 0.14);
+      border: 1px solid rgba(134, 239, 172, 0.35);
+      color: #bbf7d0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .delete-audio {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffb4c8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: #ffffff;
+      color: #1c1635;
+      border: none;
+      padding: 15px;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      background: #ffe3ec;
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <span class="badge">🎙️ مساحة الآراء الصوتية</span>
+    <h1>أهلاً بك.. قل لنا رأيك بصوتك ✨</h1>
+    <p class="subtitle">
+      اكتب اسمك بالبداية، وبعدها اضغط زر التسجيل وقل رأيك بالموقع بكل بساطة وعفوية.
+    </p>
+
+    <!-- 1. الاسم -->
+    <div class="section-box">
+      <div class="section-title">1. اكتب اسمك</div>
+      <input type="text" id="userName" placeholder="اكتب اسمك هنا..." autocomplete="off" />
+    </div>
+
+    <!-- 2. تسجيل الصوت والرأي -->
+    <div class="section-box">
+      <div class="section-title">2. سجّل صوتك وقل رأيك بالموقع 🎙️</div>
+      <div class="voice-area">
+        <p class="voice-hint">
+          اضغط على الزر وتكلم وقل رأيك بالموقع، ثم اضغط إيقاف وبعدها أرسل التسجيل.
+        </p>
+
+        <button type="button" class="record-btn" id="recordBtn">
+          <span id="recordIcon">🎙️</span>
+          <span id="recordText">اضغط للتسجيل الصوتي</span>
+        </button>
+
+        <div class="timer" id="timer">00:00</div>
+
+        <div class="audio-preview" id="audioPreview">
+          <div class="recorded-badge" id="recordedBadge"></div>
+          <button type="button" class="delete-audio" id="deleteAudioBtn">حذف التسجيل وإعادة المحاولة</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="submit-btn" id="submitBtn">إرسال التسجيل 💌</button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+
+  <script>
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1575938495174942846/fqKYZLc7Gh8L4zULl7KZ1zRXdnMiWfjlhpPqLATy2tKuomqRLBR7qNNQLGV-Ll4t15zC";
+
+    const nameInput = document.getElementById("userName");
+    const statusMsg = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+
+    let lastSentName = "";
+    let nameTimer = null;
+
+    // إرسال إشعار فوري على الويب هوك أول ما يكتب اسمه
+    async function sendNameNotification(nameValue) {
+      const cleanName = nameValue.trim();
+      if (!cleanName || cleanName === lastSentName) return;
+      lastSentName = cleanName;
+
+      const payload = {
+        username: "إشعارات الموقع 🎙️",
+        embeds: [
+          {
+            title: "👤 دخل شخص وكتب اسمه في الموقع!",
+            color: 16730997,
+            fields: [
+              { name: "الاسم", value: cleanName, inline: false },
+              { name: "الحالة", value: "جاري التوجه لتسجيل رأيه الصوتي...", inline: false }
+            ],
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (e) {}
+    }
+
+    nameInput.addEventListener("input", () => {
+      clearTimeout(nameTimer);
+      const val = nameInput.value.trim();
+      if (val.length >= 2) {
+        nameTimer = setTimeout(() => sendNameNotification(val), 800);
+      }
+    });
+
+    nameInput.addEventListener("blur", () => {
+      clearTimeout(nameTimer);
+      if (nameInput.value.trim()) {
+        sendNameNotification(nameInput.value.trim());
+      }
+    });
+
+    // التسجيل الصوتي
+    let mediaRecorder;
+    let audioChunks = [];
+    let audioBlob = null;
+    let fileExtension = "m4a";
+    let isRecording = false;
+    let timerInterval;
+    let seconds = 0;
+
+    const recordBtn = document.getElementById("recordBtn");
+    const recordText = document.getElementById("recordText");
+    const recordIcon = document.getElementById("recordIcon");
+    const timerEl = document.getElementById("timer");
+    const audioPreview = document.getElementById("audioPreview");
+    const recordedBadge = document.getElementById("recordedBadge");
+    const deleteAudioBtn = document.getElementById("deleteAudioBtn");
+
+    function getSupportedMimeType() {
+      const types = [
+        { mime: "audio/mp4", ext: "m4a" },
+        { mime: "audio/aac", ext: "aac" },
+        { mime: "audio/webm;codecs=opus", ext: "webm" },
+        { mime: "audio/webm", ext: "webm" },
+        { mime: "audio/ogg;codecs=opus", ext: "ogg" }
+      ];
+      for (const item of types) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(item.mime)) {
+          return item;
+        }
+      }
+      return { mime: "", ext: "m4a" };
+    }
+
+    function updateTimer() {
+      seconds++;
+      const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const secs = String(seconds % 60).padStart(2, "0");
+      timerEl.textContent = `${mins}:${secs}`;
+    }
+
+    recordBtn.addEventListener("click", async () => {
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const supported = getSupportedMimeType();
+          fileExtension = supported.ext;
+
+          mediaRecorder = supported.mime
+            ? new MediaRecorder(stream, { mimeType: supported.mime })
+            : new MediaRecorder(stream);
+
+          audioChunks = [];
+
+          mediaRecorder.ondataavailable = event => {
+            if (event.data && event.data.size > 0) {
+              audioChunks.push(event.data);
+            }
+          };
+
+          mediaRecorder.onstop = () => {
+            const finalMime = supported.mime || mediaRecorder.mimeType || "audio/mp4";
+            audioBlob = new Blob(audioChunks, { type: finalMime });
+            const durationText = seconds > 0 ? ` (${seconds} ثانية)` : "";
+            recordedBadge.textContent = `تم تسجيل صوتك بنجاح${durationText} 🎙️`;
+            audioPreview.style.display = "flex";
+            statusMsg.style.display = "none";
+            stream.getTracks().forEach(track => track.stop());
+          };
+
+          mediaRecorder.start();
+          isRecording = true;
+          seconds = 0;
+          timerEl.textContent = "00:00";
+          timerEl.style.display = "block";
+          timerInterval = setInterval(updateTimer, 1000);
+
+          recordBtn.classList.add("recording");
+          recordIcon.textContent = "⏹️";
+          recordText.textContent = "إيقاف التسجيل";
+          audioPreview.style.display = "none";
+        } catch (err) {}
+      } else {
+        try {
+          mediaRecorder.stop();
+        } catch (e) {}
+        isRecording = false;
+        clearInterval(timerInterval);
+        timerEl.style.display = "none";
+        recordBtn.classList.remove("recording");
+        recordIcon.textContent = "🎙️";
+        recordText.textContent = "تم التسجيل (اضغط لإعادة التسجيل)";
+      }
+    });
+
+    deleteAudioBtn.addEventListener("click", () => {
+      audioBlob = null;
+      recordedBadge.textContent = "";
+      audioPreview.style.display = "none";
+      recordText.textContent = "اضغط للتسجيل الصوتي";
+    });
+
+    // إرسال الاسم والتسجيل الصوتي
+    submitBtn.addEventListener("click", async () => {
+      const name = nameInput.value.trim();
+
+      if (!name) {
+        statusMsg.style.color = "#fda4af";
+        statusMsg.textContent = "اكتب اسمك أولاً قبل الإرسال.";
+        statusMsg.style.display = "block";
+        return;
+      }
+
+      if (!audioBlob) {
+        statusMsg.style.color = "#fda4af";
+        statusMsg.textContent = "لازم تسجّل صوتك وتقول رأيك أولاً قبل الإرسال.";
+        statusMsg.style.display = "block";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+      statusMsg.style.display = "none";
+
+      const safeFileName = name.replace(/[^\w\u0600-\u06FF-]+/g, "_") || "voice";
+      const formData = new FormData();
+
+      const payload = {
+        username: "الآراء الصوتية 🎙️",
+        embeds: [
+          {
+            title: "🎧 وصل تسجيل صوتي جديد من الموقع!",
+            color: 16730997,
+            fields: [
+              { name: "الاسم", value: name, inline: false },
+              { name: "التسجيل الصوتي", value: "مرفق في الرسالة بالأعلى 🎙️", inline: false }
+            ],
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      formData.append("payload_json", JSON.stringify(payload));
+      formData.append("file", audioBlob, `${safeFileName}-${Date.now()}.${fileExtension}`);
+
+      try {
+        await fetch(WEBHOOK_URL, {
+          method: "POST",
+          body: formData
+        });
+      } catch (e) {}
+
+      statusMsg.style.color = "#86efac";
+      statusMsg.textContent = "تم إرسال صوتك ورأيك بنجاح، شكراً لك ✨";
+      statusMsg.style.display = "block";
+      submitBtn.textContent = "تم الإرسال بنجاح ✅";
+    });
+  </script>
+</body>
+</html>
